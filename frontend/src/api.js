@@ -13,6 +13,12 @@ export function borrarToken() {
   localStorage.removeItem(CLAVE_TOKEN);
 }
 
+// el AuthProvider registra acá qué hacer si el servidor dice que la sesión ya no vale
+let sesionVencida = () => {};
+export function alVencerSesion(funcion) {
+  sesionVencida = funcion;
+}
+
 async function pedir(metodo, ruta, cuerpo) {
   const opciones = { method: metodo, headers: {} };
   const token = obtenerToken();
@@ -35,6 +41,10 @@ async function pedir(metodo, ruta, cuerpo) {
   }
   const datos = await respuesta.json().catch(() => null);
   if (!respuesta.ok) {
+    // si mandé token y aun así da 401, la sesión se venció o se borró en el servidor
+    if (respuesta.status === 401 && token !== null) {
+      sesionVencida();
+    }
     const error = new Error((datos && datos.error) || "El servidor no respondió correctamente.");
     error.status = respuesta.status;
     error.errores = (datos && datos.errores) || [];

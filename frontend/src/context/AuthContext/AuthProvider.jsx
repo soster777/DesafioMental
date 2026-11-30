@@ -1,11 +1,19 @@
 import { createContext, useEffect, useState } from "react";
-import { api, obtenerToken, guardarToken, borrarToken } from "../../api.js";
+import { api, obtenerToken, guardarToken, borrarToken, alVencerSesion } from "../../api.js";
 
 const AuthContext = createContext(null);
 
 export function AuthProvider({ children }) {
   const [usuario, setUsuario] = useState(null);
   const [cargandoSesion, setCargandoSesion] = useState(true);
+
+  // si cualquier pedido da 401, se borra la sesión y RutaPrivada manda al login
+  useEffect(() => {
+    alVencerSesion(() => {
+      borrarToken();
+      setUsuario(null);
+    });
+  }, []);
 
   // al abrir la app, si hay un token guardado le pregunto al backend de quién es
   useEffect(() => {
@@ -24,6 +32,11 @@ export function AuthProvider({ children }) {
       .finally(() => setCargandoSesion(false));
   }, []);
 
+  // el registro no inicia sesión: después de crear la cuenta hay que loguearse
+  async function registrar(datos) {
+    await api.post("/auth/registro", datos);
+  }
+
   async function login(nombre, clave) {
     const respuesta = await api.post("/auth/login", { usuario: nombre, clave: clave });
     guardarToken(respuesta.token);
@@ -41,7 +54,7 @@ export function AuthProvider({ children }) {
   }
 
   return (
-    <AuthContext.Provider value={{ usuario, cargandoSesion, login, logout }}>
+    <AuthContext.Provider value={{ usuario, cargandoSesion, registrar, login, logout }}>
       {children}
     </AuthContext.Provider>
   );

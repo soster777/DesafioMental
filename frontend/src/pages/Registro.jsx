@@ -1,10 +1,11 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { api } from "../api.js";
+import { useAuth } from "../hooks/useAuth.jsx";
 import { useMensaje } from "../hooks/useMensaje.jsx";
 import Errores from "../components/Errores.jsx";
 
 export default function Registro() {
+  const { registrar } = useAuth();
   const { mostrarMensaje } = useMensaje();
   const navigate = useNavigate();
   const [form, setForm] = useState({ usuario: "", email: "", clave: "", confirmacion: "" });
@@ -20,7 +21,7 @@ export default function Registro() {
     event.preventDefault();
     setEnviando(true);
     try {
-      await api.post("/auth/registro", form);
+      await registrar(form);
       mostrarMensaje("Cuenta creada. Ya podés iniciar sesión.", "exito");
       navigate("/login");
     } catch (error) {
