@@ -29,7 +29,6 @@ app.use((req, res, next) => {
     res.sendFile(path.join(FRONTEND, "index.html"), (err) => err && next());
 });
 
-// si ninguna ruta respondió, no existe
 app.use((req, res) => {
     res.status(404).json({ error: "No existe la ruta " + req.method + " " + req.originalUrl + "." });
 });
@@ -39,7 +38,6 @@ app.use((err, req, res, next) => {
     if (err.type === "entity.parse.failed") {
         return res.status(400).json({ error: "El cuerpo de la petición no es un JSON válido." });
     }
-    // los errores que arman los services traen su código HTTP
     if (err.status) {
         const cuerpo = { error: err.message };
         if (err.errores) {

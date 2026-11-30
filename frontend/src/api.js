@@ -13,7 +13,6 @@ export function borrarToken() {
   localStorage.removeItem(CLAVE_TOKEN);
 }
 
-// el AuthProvider registra acá qué hacer si el servidor dice que la sesión ya no vale
 let sesionVencida = () => {};
 export function alVencerSesion(funcion) {
   sesionVencida = funcion;

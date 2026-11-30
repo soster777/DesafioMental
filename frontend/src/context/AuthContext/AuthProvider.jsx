@@ -32,7 +32,6 @@ export function AuthProvider({ children }) {
       .finally(() => setCargandoSesion(false));
   }, []);
 
-  // el registro no inicia sesión: después de crear la cuenta hay que loguearse
   async function registrar(datos) {
     await api.post("/auth/registro", datos);
   }

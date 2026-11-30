@@ -3,13 +3,10 @@ import { listarUsuarios, modificarRol, borrarUsuario } from "../controllers/usua
 
 const router = Router();
 
-// GET /api/usuarios
 router.get("/", listarUsuarios);
 
-// PUT /api/usuarios/:id/rol
 router.put("/:id/rol", modificarRol);
 
-// DELETE /api/usuarios/:id
 router.delete("/:id", borrarUsuario);
 
 export default router;
