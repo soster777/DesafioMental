@@ -24,7 +24,7 @@ export async function leerArchivo(nombre) {
     return JSON.parse(contenido);
 }
 
-// shortcut: escribe el archivo entero en cada cambio; alcanza para un solo servidor, con muchos usuarios habría que pasar a una base de datos
+// reescribe el archivo entero en cada cambio: alcanza para este trabajo, con muchos usuarios convendría una base de datos
 // String -> a -> undefined
 export async function guardarArchivo(nombre, valor) {
     await writeFile(rutaDe(nombre), JSON.stringify(valor, null, 2), "utf-8");
